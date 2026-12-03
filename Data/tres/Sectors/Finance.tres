@@ -8,4 +8,15 @@ sector = 2
 base_strength = 0.15
 sector_type = 2
 distribution_cost_per_unit = 0.0
+class_ownership = Dictionary[int, float]({
+0: 0.0,
+1: 0.02,
+2: 0.43,
+3: 0.4,
+4: 0.15
+})
+wages = Dictionary[int, float]({
+1: 0.04,
+2: 0.12
+})
 metadata/_custom_type_script = "uid://xjki6jn4tmpj"

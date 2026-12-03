@@ -12,6 +12,18 @@ production = null
 sector_type = null
 required_raw_materials = null
 distribution_cost_per_unit = null
+class_ownership = Dictionary[int, float]({
+0: 0.0,
+1: 0.05,
+2: 0.3,
+3: 0.4,
+4: 0.25
+})
+wages = Dictionary[int, float]({
+0: 0.16,
+1: 0.16,
+2: 0.08
+})
 preferred_customers = null
 growth_rate = null
 decay_rate = null

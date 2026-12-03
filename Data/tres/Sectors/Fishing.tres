@@ -11,6 +11,18 @@ required_labour = Dictionary[int, float]({
 1: 3.0
 })
 sector_type = 1
+class_ownership = Dictionary[int, float]({
+0: 0.2,
+1: 0.2,
+2: 0.35,
+3: 0.1,
+4: 0.15
+})
+wages = Dictionary[int, float]({
+0: 0.15,
+1: 0.15,
+2: 0.02
+})
 preferred_customers = Dictionary[int, float]({
 5: 0.75
 })

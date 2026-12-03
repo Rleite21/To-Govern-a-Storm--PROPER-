@@ -1,3 +1,4 @@
+
 class_name CityEconomy
 extends RefCounted
 
@@ -13,6 +14,7 @@ func generate(
 	demographics: CityDemographics = null,
 	province_traits: Array = []
 ) -> void:
+
 	sectors.clear()
 
 	var prevalence_by_sector := {}
@@ -37,7 +39,18 @@ func generate(
 			else rng.randf_range(1.0, 1.3)
 		)
 
-		var sector := EconomySector.new(s)
+		# Obter os dados do ficheiro .tres correspondente
+		var data := EconomicSectorDatabase.get_data(s)
+
+		if data == null:
+			push_warning(
+				"No EconomicSectorData found for %s"
+				% Economy.Sector.keys()[s]
+			)
+			continue
+
+		# Criar o setor utilizando os seus dados
+		var sector := EconomySector.new(data)
 
 		sector.size = Economy.roll_size(
 			population,
@@ -49,13 +62,31 @@ func generate(
 
 		sectors[s] = sector
 
-	# Ownership inicial (depois de todos os tamanhos, para não mudar o RNG deles)
+	# Ownership inicial
+	# Executado depois de todos os tamanhos para não alterar o RNG deles
 	for s in sectors:
-		var base := OwnershipTable.get_base(s)
-		var shifts := OwnershipMods.compute(s, base, traits, demographics, province_traits)
-		var shares := SectorOwnership.generate(s, demographics, rng, shifts)
+		var sector := sectors[s]
+
+		var shifts := OwnershipMods.compute(
+			s,
+			sector.data.class_ownership,
+			traits,
+			demographics,
+			province_traits
+		)
+
+		var shares := SectorOwnership.generate(
+			sector.data,
+			demographics,
+			rng,
+			shifts
+		)
+
+		# Substituir os valores base pelos valores normalizados
+		sector.ownership.clear()
+
 		for owner in shares:
-			sectors[s].ownership[owner] = shares[owner]
+			sector.ownership[owner] = shares[owner]
 
 
 func get_sector(type: Economy.Sector) -> EconomySector:
