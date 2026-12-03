@@ -14,8 +14,6 @@ enum Sector {
 	CIVIL_ENGINEERING
 }
 
-
-# Valores provisórios
 const BASELINE_WEIGHT := {
 	Sector.AGRICULTURE: 0.8,
 	Sector.HEAVY_INDUSTRY: 0.25,
@@ -29,9 +27,6 @@ const BASELINE_WEIGHT := {
 	Sector.PORTUARY: 0.1,
 	Sector.CIVIL_ENGINEERING: 0.15,
 }
-
-
-# --- Identification ------------------------------------------------------
 
 static func display_name(type: Sector) -> String:
 	match type:
@@ -48,9 +43,6 @@ static func display_name(type: Sector) -> String:
 		Sector.CIVIL_ENGINEERING: return "Civil Engineering"
 
 	return "Unknown"
-
-
-# --- Economic Calculations ----------------------------------------------
 
 static func economic_scale(total_population: float) -> float:
 	return 100.0 * pow(total_population / 10000.0, 0.8)

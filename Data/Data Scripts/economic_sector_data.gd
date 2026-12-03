@@ -22,6 +22,8 @@ extends Resource
 
 @export_group("Property & Distribution")
 @export var class_ownership: Dictionary[SocialClassEnums.Type, float] = {}
+@export var wages: Dictionary[SocialClassEnums.Type, float] = {}
+@export var dividends: float
 
 
 @export_group("Sector Interactions")
