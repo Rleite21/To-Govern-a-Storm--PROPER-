@@ -19,7 +19,6 @@ func _init(p_data: EconomicSectorData) -> void:
 	production = data.production.duplicate(true)
 	growth_rate = data.growth_rate
 
-
 func get_ownership(owner: SocialClassEnums.Type) -> float:
 	return ownership.get(owner, 0.0)
 

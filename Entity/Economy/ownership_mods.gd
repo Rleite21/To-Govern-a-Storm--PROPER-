@@ -17,7 +17,7 @@ static var _province_blocks: Array = []
 
 # Calcula os pontos extra de cada dono num setor, a partir dos traits da cidade,
 # das classes e da província. Devolve { dono -> pontos }
-static func compute(sector: Economy.Sector, base: Dictionary, city_traits: Array,
+static func compute(sector: EconomyEnums.Sector, base: Dictionary, city_traits: Array,
 		demographics: CityDemographics, province_traits: Array) -> Dictionary:
 	_ensure_loaded()
 	var shifts := {}
@@ -45,7 +45,7 @@ static func compute(sector: Economy.Sector, base: Dictionary, city_traits: Array
 
 
 # Soma os pontos de uma regra, se o setor for elegível
-static func _add(shifts: Dictionary, rule: Dictionary, sector: Economy.Sector,
+static func _add(shifts: Dictionary, rule: Dictionary, sector: EconomyEnums.Sector,
 		base: Dictionary, scale: float) -> void:
 	var owner = rule["owner"]
 	if rule.has("sectors"):
@@ -70,7 +70,7 @@ static func _ensure_loaded() -> void:
 		return
 	_loaded = true
 
-	var S := Economy.Sector
+	var S := EconomyEnums.Sector
 	var O := OwnershipEnums.Owner
 	var K := SocialClassEnums.Trait
 	var C := CityTrait.Type

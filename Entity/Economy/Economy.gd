@@ -1,60 +1,49 @@
 class_name Economy
 
-enum Sector {
-	AGRICULTURE,
-	HEAVY_INDUSTRY,
-	FINANCE,
-	TRANSPORTATION,
-	MINING_RAW_MATERIALS,
-	TRADE_SERVICES,
-	ARMS_INDUSTRY,
-	MANUFACTURING,
-	FISHING,
-	PORTUARY,
-	CIVIL_ENGINEERING
-}
-
 const BASELINE_WEIGHT := {
-	Sector.AGRICULTURE: 0.8,
-	Sector.HEAVY_INDUSTRY: 0.25,
-	Sector.FINANCE: 0.15,
-	Sector.TRANSPORTATION: 0.25,
-	Sector.MINING_RAW_MATERIALS: 0.2,
-	Sector.TRADE_SERVICES: 0.5,
-	Sector.ARMS_INDUSTRY: 0.1,
-	Sector.MANUFACTURING: 0.4,
-	Sector.FISHING: 0.1,
-	Sector.PORTUARY: 0.1,
-	Sector.CIVIL_ENGINEERING: 0.15,
+	EconomyEnums.Sector.AGRICULTURE: 0.8,
+	EconomyEnums.Sector.HEAVY_INDUSTRY: 0.25,
+	EconomyEnums.Sector.FINANCE: 0.15,
+	EconomyEnums.Sector.TRANSPORTATION: 0.25,
+	EconomyEnums.Sector.MINING_RAW_MATERIALS: 0.2,
+	EconomyEnums.Sector.TRADE_SERVICES: 0.5,
+	EconomyEnums.Sector.ARMS_INDUSTRY: 0.1,
+	EconomyEnums.Sector.MANUFACTURING: 0.4,
+	EconomyEnums.Sector.FISHING: 0.1,
+	EconomyEnums.Sector.PORTUARY: 0.1,
+	EconomyEnums.Sector.CIVIL_ENGINEERING: 0.15,
 }
 
-static func display_name(type: Sector) -> String:
+
+# Nome do setor para mostrar na UI
+static func display_name(type: EconomyEnums.Sector) -> String:
 	match type:
-		Sector.AGRICULTURE: return "Agriculture"
-		Sector.HEAVY_INDUSTRY: return "Heavy Industry"
-		Sector.FINANCE: return "Finance"
-		Sector.TRANSPORTATION: return "Transportation"
-		Sector.MINING_RAW_MATERIALS: return "Mining & Raw Materials"
-		Sector.TRADE_SERVICES: return "Trade & Services"
-		Sector.ARMS_INDUSTRY: return "Arms Industry"
-		Sector.MANUFACTURING: return "Manufacturing"
-		Sector.FISHING: return "Fishing"
-		Sector.PORTUARY: return "Portuary"
-		Sector.CIVIL_ENGINEERING: return "Civil Engineering"
+		EconomyEnums.Sector.AGRICULTURE: return "Agriculture"
+		EconomyEnums.Sector.HEAVY_INDUSTRY: return "Heavy Industry"
+		EconomyEnums.Sector.FINANCE: return "Finance"
+		EconomyEnums.Sector.TRANSPORTATION: return "Transportation"
+		EconomyEnums.Sector.MINING_RAW_MATERIALS: return "Mining & Raw Materials"
+		EconomyEnums.Sector.TRADE_SERVICES: return "Trade & Services"
+		EconomyEnums.Sector.ARMS_INDUSTRY: return "Arms Industry"
+		EconomyEnums.Sector.MANUFACTURING: return "Manufacturing"
+		EconomyEnums.Sector.FISHING: return "Fishing"
+		EconomyEnums.Sector.PORTUARY: return "Portuary"
+		EconomyEnums.Sector.CIVIL_ENGINEERING: return "Civil Engineering"
 
 	return "Unknown"
+
 
 static func economic_scale(total_population: float) -> float:
 	return 100.0 * pow(total_population / 10000.0, 0.8)
 
 
-static func base_size(pop: float, sector: Sector, suitability: float) -> float:
+static func base_size(pop: float, sector: EconomyEnums.Sector, suitability: float) -> float:
 	return economic_scale(pop) * BASELINE_WEIGHT[sector] * suitability
 
 
 static func size_potential(
 	pop: float,
-	sector: Sector,
+	sector: EconomyEnums.Sector,
 	suitability: float,
 	prevalence: float
 ) -> float:
@@ -63,7 +52,7 @@ static func size_potential(
 
 static func roll_size(
 	pop: float,
-	sector: Sector,
+	sector: EconomyEnums.Sector,
 	suitability: float,
 	prevalence: float,
 	rng: RandomNumberGenerator = null

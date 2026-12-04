@@ -1,6 +1,6 @@
 class_name SectorSuitability
 
-const S := Economy.Sector
+const S := EconomyEnums.Sector
 const T := CityTrait.Type
 
 const TRAIT_MULTIPLIERS := {
@@ -97,7 +97,9 @@ const REQUIRES := {
 	S.ARMS_INDUSTRY: [T.PROMINENT_MILITARY_BASES],
 }
 
-static func get_suitability(city_traits: Array, sector: Economy.Sector) -> float:
+
+# Multiplicador de suitability de um setor para os traits da cidade (0 se o setor não puder existir)
+static func get_suitability(city_traits: Array, sector: EconomyEnums.Sector) -> float:
 	if REQUIRES.has(sector):
 		var allowed := false
 		for t in REQUIRES[sector]:

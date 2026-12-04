@@ -1,8 +1,7 @@
-
 class_name CityEconomy
 extends RefCounted
 
-var sectors: Dictionary[Economy.Sector, EconomySector] = {}
+var sectors: Dictionary[EconomyEnums.Sector, EconomySector] = {}
 
 
 # Gera os setores da cidade e, depois, a ownership de cada um
@@ -22,14 +21,14 @@ func generate(
 	for spec in specializations:
 		prevalence_by_sector[spec.sector] = spec.prevalence
 
-	for s in Economy.Sector.values():
+	for s in EconomyEnums.Sector.values():
 		var suit := SectorSuitability.get_suitability(traits, s)
 
 		if suit <= 0.0:
 			if prevalence_by_sector.has(s):
 				push_warning(
 					"Specialization on %s ignored: suitability is 0"
-					% Economy.Sector.keys()[s]
+					% EconomyEnums.Sector.keys()[s]
 				)
 			continue
 
@@ -45,7 +44,7 @@ func generate(
 		if data == null:
 			push_warning(
 				"No EconomicSectorData found for %s"
-				% Economy.Sector.keys()[s]
+				% EconomyEnums.Sector.keys()[s]
 			)
 			continue
 
@@ -89,11 +88,11 @@ func generate(
 			sector.ownership[owner] = shares[owner]
 
 
-func get_sector(type: Economy.Sector) -> EconomySector:
+func get_sector(type: EconomyEnums.Sector) -> EconomySector:
 	return sectors.get(type)
 
 
-func has_sector(type: Economy.Sector) -> bool:
+func has_sector(type: EconomyEnums.Sector) -> bool:
 	return sectors.has(type)
 
 

@@ -45,7 +45,7 @@ func _ready() -> void:
 	_show_ownership(_largest_sector())
 
 
-# Preenche o gráfico dos setores (o key de cada fatia é o Economy.Sector)
+# Preenche o gráfico dos setores (o key de cada fatia é o EconomyEnums.Sector)
 static func fill_sectors(city: City, chart: PieChart) -> void:
 	if chart == null or city.economy == null:
 		return
@@ -83,7 +83,7 @@ func _build_ownership_ui() -> void:
 
 # Clique numa fatia (ou na legenda) do gráfico de setores
 func _on_sector_clicked(slice: PieSlice, _index: int) -> void:
-	_show_ownership(slice.key as Economy.Sector)
+	_show_ownership(slice.key as EconomyEnums.Sector)
 
 
 # Mostra a ownership de um setor no gráfico e na lista
@@ -91,14 +91,14 @@ func _show_ownership(sector_type: int) -> void:
 	if _city == null or sector_type < 0:
 		return
 
-	var sector: EconomySector = _city.economy.get_sector(sector_type as Economy.Sector)
+	var sector: EconomySector = _city.economy.get_sector(sector_type as EconomyEnums.Sector)
 	if sector == null or sector.ownership.is_empty():
 		_ownership_title.text = "Ownership: sem dados"
 		_ownership_chart.set_values_by_key({}, OwnershipEnums.display_name)
 		_clear_list()
 		return
 
-	_ownership_title.text = "Ownership: %s" % Economy.display_name(sector_type as Economy.Sector)
+	_ownership_title.text = "Ownership: %s" % Economy.display_name(sector_type as EconomyEnums.Sector)
 
 	var values: Dictionary = {}
 	for owner in sector.ownership:

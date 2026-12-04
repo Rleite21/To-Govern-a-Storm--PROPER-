@@ -48,7 +48,7 @@ static func _fill_specializations(box: Container, data: CityData) -> void:
 
 		var line := Label.new()
 		line.text = "%s  ×%s" % [
-			CityTabUtils.enum_text(Economy.Sector, spec.sector),
+			CityTabUtils.enum_text(EconomyEnums.Sector, spec.sector),
 			str(snappedf(spec.prevalence, 0.05))
 		]
 
