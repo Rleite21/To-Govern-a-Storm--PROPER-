@@ -1,17 +1,14 @@
 class_name TradeEnums
 extends RefCounted
 
-# Níveis de mercado, do mais próximo ao mais distante
 enum Level { CITY, PROVINCE, COUNTRY, FOREIGN }
-
-# Um turno = 2 semanas; os dados dos .tres são mensais
 const TURN_FRACTION := 0.5
-# Preços externos relativos ao base_price do setor (provisório)
 const EXPORT_PRICE_FACTOR := 0.8
 const IMPORT_PRICE_FACTOR := 1.2
-# Fração da procura por satisfazer que o estrangeiro consegue cobrir
-const IMPORT_CAP := 1.0
-# Multiplicador do distribution_cost_per_unit por nível
+const IMPORT_CAP := 0.80
+const TRANSPORT_PER_SIZE := 3.0
+const PORT_PER_SIZE := 5.0
+
 const TRANSPORT_MULT := {
 	Level.CITY: 0.0,
 	Level.PROVINCE: 1.0,

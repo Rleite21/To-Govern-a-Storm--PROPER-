@@ -1,4 +1,3 @@
-
 class_name EconomyTrade
 extends RefCounted
 
@@ -14,8 +13,6 @@ static func run(by_province: Array, all_cities: Array) -> void:
 			_trade(product, cities, TradeEnums.Level.PROVINCE)
 
 		_trade(product, all_cities, TradeEnums.Level.COUNTRY)
-
-		_foreign(product, all_cities)
 
 
 static func _trade(product: int, cities: Array, level: int) -> void:
@@ -93,28 +90,6 @@ static func _trade(product: int, cities: Array, level: int) -> void:
 		sellers[i].add_sold(level, sold_total * seller_share)
 
 
-static func _foreign(product: int, cities: Array) -> void:
-	for city in cities:
-		var seller: EconomySector = city.economy.get_sector(product)
-
-		if seller != null:
-			var available := _surplus(seller)
-
-			if available > EPS:
-				seller.add_sold(TradeEnums.Level.FOREIGN, available)
-
-		for sector in city.economy.sectors.values():
-			var remaining := _remaining(sector, product)
-
-			if remaining > EPS:
-				_receive(
-					sector,
-					product,
-					TradeEnums.Level.FOREIGN,
-					remaining * TradeEnums.IMPORT_CAP
-				)
-
-
 static func _surplus(sector: EconomySector) -> float:
 	return maxf(sector.supply - sector.total_sold(), 0.0)
 
@@ -134,13 +109,3 @@ static func _receive(
 ) -> void:
 	if amount > EPS:
 		sector.add_received(product, level, amount)
-
-
-static func foreign_received(
-	sector: EconomySector,
-	product: int
-) -> float:
-	return sector.received.get(product, {}).get(
-		TradeEnums.Level.FOREIGN,
-		0.0
-	)

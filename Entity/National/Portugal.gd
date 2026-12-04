@@ -35,5 +35,4 @@ func run_economy_turn() -> void:
 		if child is Province:
 			list.append(child)
 	EconomyTurn.run(list)
-	EconomyTurn.print_summary(list)
-	EconomyTurn.print_trade_levels(list)
+	EconomyDebug.print_all(list)
