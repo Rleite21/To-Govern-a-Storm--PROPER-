@@ -12,6 +12,8 @@ func _ready() -> void:
 	for city in get_tree().get_nodes_in_group("cities"):
 		(city as City).initialize(world_seed)
 
+	run_economy_turn()
+
 func initialize_provinces() -> void:
 	if provinces == null:
 		push_error("Provinces node not found!")
@@ -24,3 +26,13 @@ func initialize_provinces() -> void:
 			return  # stop on the first broken province, like before
 
 	print("Provinces initialized successfully!")
+
+func run_economy_turn() -> void:
+	if provinces == null:
+		return
+	var list: Array = []
+	for child in provinces.get_children():
+		if child is Province:
+			list.append(child)
+	EconomyTurn.run(list)
+	EconomyTurn.print_summary(list)
