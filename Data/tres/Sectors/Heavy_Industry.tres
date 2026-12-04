@@ -24,7 +24,7 @@ class_ownership = Dictionary[int, float]({
 4: 0.2
 })
 wages = Dictionary[int, float]({
-1: 0.18,
+1: 0.1,
 2: 0.04
 })
 dividends = 0.25

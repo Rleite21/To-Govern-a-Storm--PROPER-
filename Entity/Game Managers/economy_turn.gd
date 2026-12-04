@@ -28,3 +28,4 @@ static func run(provinces: Array) -> void:
 	EconomyTrade.run(by_province, all_cities)
 	EconomyForeign.run(by_province, all_cities)
 	EconomyProduction.finish(all_cities)
+	EconomyFinance.run(all_cities)

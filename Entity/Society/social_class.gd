@@ -17,6 +17,10 @@ var consciousness: float = 0.0:
 	set(value):
 		consciousness = clampf(value, SocialClassEnums.CONSCIOUSNESS_MIN, SocialClassEnums.CONSCIOUSNESS_MAX)
 
+var wealth: float = 0.0:
+	set(value):
+		wealth = maxf(value, 0.0)
+
 var is_working: bool:
 	get: return SocialClassEnums.is_working(type)
 
@@ -25,7 +29,6 @@ func _init(p_type := SocialClassEnums.Type.PEASANTS) -> void:
 	type = p_type
 
 
-# Devolve o template da classe, carregando os .tres na primeira chamada
 static func get_template(p_type: SocialClassEnums.Type) -> SocialClassTemplate:
 	if _templates.is_empty():
 		_templates = {
@@ -40,12 +43,10 @@ static func get_template(p_type: SocialClassEnums.Type) -> SocialClassTemplate:
 	return _templates[p_type]
 
 
-# Cria uma classe a partir do template do seu tipo
 static func create(p_type: SocialClassEnums.Type, rng: RandomNumberGenerator) -> SocialClass:
 	return from_template(get_template(p_type), rng)
 
 
-# Copia os valores base do template e aplica o ruído (o template nunca é alterado)
 static func from_template(template: SocialClassTemplate, rng: RandomNumberGenerator) -> SocialClass:
 	var sc := SocialClass.new(template.type)
 	sc.militancy = template.base_militancy + rng.randf_range(-template.militancy_noise, template.militancy_noise)
@@ -55,13 +56,15 @@ static func from_template(template: SocialClassTemplate, rng: RandomNumberGenera
 	return sc
 
 
-# Soma deltas a militancy e consciousness (os setters fazem o clamp)
 func apply_modifier(militancy_delta: float = 0.0, consciousness_delta: float = 0.0) -> void:
 	militancy += militancy_delta
 	consciousness += consciousness_delta
 
 
-# Adiciona um trait se não for duplicado nem estiver em conflito, e aplica o seu efeito
+func add_wealth(amount: float) -> void:
+	wealth += amount
+
+
 func add_trait(t: SocialClassEnums.Trait, apply_effects: bool = true) -> bool:
 	if has_trait(t):
 		return false
@@ -74,17 +77,14 @@ func add_trait(t: SocialClassEnums.Trait, apply_effects: bool = true) -> bool:
 	return true
 
 
-# Define população e percentagem em conjunto para não ficarem dessincronizadas
 func set_population(total_city_population: int, share: float) -> void:
 	population_share = share
 	population = roundi(total_city_population * share)
 
 
-# Nome da classe para mostrar na UI
 func get_display_name() -> String:
 	return SocialClassEnums.type_to_string(type)
 
 
-# Devolve true se a classe já tem este trait
 func has_trait(t: SocialClassEnums.Trait) -> bool:
 	return t in traits

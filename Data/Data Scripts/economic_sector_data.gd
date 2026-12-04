@@ -21,7 +21,7 @@ extends Resource
 @export var required_raw_materials: Dictionary[EconomyEnums.Sector, float] = {}
 @export var distribution_cost_per_unit: float = 1.0
 
-@export_group("Property & Distribution")
+@export_group("Property & Redistribution")
 @export var class_ownership: Dictionary[SocialClassEnums.Type, float] = {}
 @export var wages: Dictionary[SocialClassEnums.Type, float] = {}
 @export var dividends: float
