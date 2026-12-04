@@ -15,7 +15,6 @@ extends Resource
 
 @export_group("Production & Distribution")
 # Amount of products made per unit of size
-@export var production: Dictionary = {}
 @export var sector_type: EconomyEnums.Sector_Type
 @export var required_raw_materials: Dictionary[EconomyEnums.Sector, float] = {}
 @export var distribution_cost_per_unit: float = 1.0
