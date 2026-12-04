@@ -36,3 +36,4 @@ func run_economy_turn() -> void:
 			list.append(child)
 	EconomyTurn.run(list)
 	EconomyTurn.print_summary(list)
+	EconomyTurn.print_trade_levels(list)

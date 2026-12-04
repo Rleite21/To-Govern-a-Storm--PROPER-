@@ -104,8 +104,10 @@ func add_received(product: int, level: int, amount: float) -> void:
 
 func total_sold() -> float:
 	var total := 0.0
+
 	for level in sold:
 		total += sold[level]
+
 	return total
 
 func get_received(product: int) -> float:
