@@ -24,6 +24,7 @@ wages = Dictionary[int, float]({
 1: 0.16,
 2: 0.08
 })
+dividends = 0.25
 preferred_customers = null
 growth_rate = null
 decay_rate = null

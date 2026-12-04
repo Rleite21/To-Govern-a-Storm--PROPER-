@@ -17,4 +17,5 @@ wages = Dictionary[int, float]({
 1: 0.16,
 2: 0.06
 })
+dividends = 0.3
 metadata/_custom_type_script = "uid://xjki6jn4tmpj"

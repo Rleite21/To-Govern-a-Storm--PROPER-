@@ -27,6 +27,7 @@ wages = Dictionary[int, float]({
 1: 0.2,
 2: 0.05
 })
+dividends = 0.3
 preferred_customers = Dictionary[int, float]({
 10: 0.2
 })

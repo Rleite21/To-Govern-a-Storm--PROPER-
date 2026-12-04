@@ -22,4 +22,5 @@ class_ownership = Dictionary[int, float]({
 wages = Dictionary[int, float]({
 1: 0.18
 })
+dividends = 0.2
 metadata/_custom_type_script = "uid://xjki6jn4tmpj"
