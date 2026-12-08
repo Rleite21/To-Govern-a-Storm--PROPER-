@@ -41,6 +41,6 @@ static func _wage_bill(sector: EconomySector) -> float:
 
 	for social_class in sector.data.required_labour:
 		var workers: float = sector.data.required_labour[social_class] * sector.size
-		total += workers * sector.get_wage_rate(social_class)
+		total += workers * sector.get_wage(social_class)
 
 	return total * TradeEnums.TURN_FRACTION

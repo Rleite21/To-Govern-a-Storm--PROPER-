@@ -9,3 +9,4 @@ extends Resource
 @export var militancy_noise: float = 10.0
 @export var consciousness_noise: float = 10.0
 @export var ownership: Array[float] = []
+@export_range(0.0, 5.0, 0.05) var wage_multiplier: float = 1.0

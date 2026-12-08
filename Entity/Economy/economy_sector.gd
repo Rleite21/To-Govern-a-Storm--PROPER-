@@ -6,6 +6,8 @@ var data: EconomicSectorData
 
 var size: float = 0.0
 var workers: Dictionary[SocialClassEnums.Type, int] = {}
+var wage_rate: float = 0.0
+
 var ownership: Dictionary[SocialClassEnums.Type, float] = {}
 var growth_rate: float = 0.0
 
@@ -33,6 +35,7 @@ func _init(p_data: EconomicSectorData) -> void:
 	ownership = data.class_ownership.duplicate(true)
 	growth_rate = data.growth_rate
 	price = data.base_price
+	wage_rate = data.base_wage
 
 
 func get_ownership(owner: SocialClassEnums.Type) -> float:
@@ -51,9 +54,8 @@ func dominant_owner() -> int:
 	return best
 
 
-func get_wage_rate(social_class: SocialClassEnums.Type) -> float:
-	return data.wages.get(social_class, 0.0)
-
+func get_wage(social_class: SocialClassEnums.Type) -> float:
+	return wage_rate * SocialClass.get_template(social_class).wage_multiplier
 
 func add_sold(level: int, amount: float) -> void:
 	sold[level] = sold.get(level, 0.0) + amount
@@ -86,7 +88,7 @@ func get_revenue() -> float:
 		var unit := price
 		if level == TradeEnums.Level.FOREIGN:
 			unit = data.base_price * TradeEnums.EXPORT_PRICE_FACTOR
-		unit -= data.distribution_cost_per_unit * TradeEnums.TRANSPORT_MULT[level]
+		unit *= 1.0 - TradeEnums.DISTRIBUTION_RATE * TradeEnums.TRANSPORT_MULT[level]
 		total += sold[level] * maxf(unit, 0.0)
 	return total
 
@@ -97,8 +99,8 @@ func get_import_cost() -> float:
 		var amount: float = received[product].get(TradeEnums.Level.FOREIGN, 0.0)
 		if amount <= 0.0:
 			continue
-		var pdata := EconomicSectorDatabase.get_data(product)
-		var unit := pdata.base_price * TradeEnums.IMPORT_PRICE_FACTOR \
-			+ pdata.distribution_cost_per_unit * TradeEnums.TRANSPORT_MULT[TradeEnums.Level.FOREIGN]
+		var base: float = EconomicSectorDatabase.get_data(product).base_price
+		var unit := base * (TradeEnums.IMPORT_PRICE_FACTOR
+			+ TradeEnums.DISTRIBUTION_RATE * TradeEnums.TRANSPORT_MULT[TradeEnums.Level.FOREIGN])
 		total += amount * unit
 	return total

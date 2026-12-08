@@ -8,6 +8,7 @@ const IMPORT_PRICE_FACTOR := 1.2
 const IMPORT_CAP := 0.80
 const TRANSPORT_PER_SIZE := 3.0
 const PORT_PER_SIZE := 5.0
+const DISTRIBUTION_RATE := 0.05
 
 const TRANSPORT_MULT := {
 	Level.CITY: 0.0,
