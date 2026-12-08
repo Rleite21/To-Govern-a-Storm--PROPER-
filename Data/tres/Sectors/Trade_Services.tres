@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EconomicSectorData" format=3 uid="uid://0jkhxwtphbqa"]
+[gd_resource type="Resource" script_class="EconomicSectorData" format=3 uid="uid://cprahg8q2itjc"]
 
 [ext_resource type="Script" uid="uid://iv4n485pviid" path="res://Data/Data Scripts/economic_sector_data.gd" id="1_eyeun"]
 
@@ -7,6 +7,7 @@ script = ExtResource("1_eyeun")
 sector = 5
 base_strength = 0.5
 sector_type = 2
+base_price = 7.5
 required_raw_materials = Dictionary[int, float]({
 0: 0.4,
 1: 0.05,
@@ -20,11 +21,6 @@ class_ownership = Dictionary[int, float]({
 2: 0.55,
 3: 0.4,
 4: 0.1
-})
-wages = Dictionary[int, float]({
-0: 0.1,
-1: 0.1,
-2: 0.16
 })
 dividends = 0.35
 metadata/_custom_type_script = "uid://xjki6jn4tmpj"

@@ -88,8 +88,7 @@ func get_revenue() -> float:
 		var unit := price
 		if level == TradeEnums.Level.FOREIGN:
 			unit = data.base_price * TradeEnums.EXPORT_PRICE_FACTOR
-		unit *= 1.0 - TradeEnums.DISTRIBUTION_RATE * TradeEnums.TRANSPORT_MULT[level]
-		total += sold[level] * maxf(unit, 0.0)
+		total += sold[level] * unit
 	return total
 
 

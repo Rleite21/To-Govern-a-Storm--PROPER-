@@ -25,15 +25,29 @@ static func _revenue(sector: EconomySector) -> float:
 
 
 static func _input_cost(sector: EconomySector) -> float:
-	var total := sector.get_import_cost()
+	var usable := 1.0 - sector.shortage
+	var total := 0.0
 
 	for product in sector.received:
-		var price: float = EconomicSectorDatabase.get_data(product).base_price
+		var got: float = sector.get_received(product)
+		if got <= 0.0:
+			continue
+
+		var used := minf(got, sector.demand.get(product, 0.0) * usable)
+		var base: float = EconomicSectorDatabase.get_data(product).base_price
+		var paid := 0.0
+
 		for level in sector.received[product]:
-			if level != TradeEnums.Level.FOREIGN:
-				total += sector.received[product][level] * price
+			paid += sector.received[product][level] * base * _level_factor(level)
+
+		total += used * paid / got
 
 	return total
+
+
+static func _level_factor(level: int) -> float:
+	var factor := TradeEnums.IMPORT_PRICE_FACTOR if level == TradeEnums.Level.FOREIGN else 1.0
+	return factor + TradeEnums.DISTRIBUTION_RATE * TradeEnums.TRANSPORT_MULT[level]
 
 
 static func _wage_bill(sector: EconomySector) -> float:

@@ -2,7 +2,10 @@ class_name EconomyCalibration
 extends RefCounted
 
 const MARKUP := 1.0
-const ITERATIONS := 30
+const ITERATIONS := 40
+const STEP := 0.5
+const MIN_PRICE := 0.5
+const WRITE := true
 
 
 static func suggest_prices() -> Dictionary:
@@ -13,11 +16,34 @@ static func suggest_prices() -> Dictionary:
 
 	for i in ITERATIONS:
 		for sector in EconomyEnums.Sector.values():
-			var data := EconomicSectorDatabase.get_data(sector)
-			if not data.required_labour.is_empty():
-				prices[sector] = _unit_cost(data, prices) * MARKUP
+			var cost := _unit_cost(EconomicSectorDatabase.get_data(sector), prices)
+			if cost > 0.0:
+				prices[sector] = maxf(snappedf(cost * MARKUP, STEP), MIN_PRICE)
 
 	return prices
+
+
+static func apply_prices() -> void:
+	var prices := suggest_prices()
+
+	print("")
+	print("--- Calibracao de precos (arredondados a %.1f) ---" % STEP)
+
+	for sector in EconomyEnums.Sector.values():
+		var data := EconomicSectorDatabase.get_data(sector)
+		var old: float = data.base_price
+		var new_price: float = prices[sector]
+
+		var status := "igual"
+		if not is_equal_approx(old, new_price):
+			status = "alterado"
+			if WRITE:
+				data.base_price = new_price
+				var err := ResourceSaver.save(data, data.resource_path)
+				if err != OK:
+					status = "ERRO %d ao gravar" % err
+
+		print(Economy.display_name(sector).rpad(24) + "%8.3f -> %8.3f  %s" % [old, new_price, status])
 
 
 static func _unit_cost(data: EconomicSectorData, prices: Dictionary) -> float:
@@ -32,16 +58,3 @@ static func _unit_cost(data: EconomicSectorData, prices: Dictionary) -> float:
 			cost += data.required_raw_materials[product] * prices[product]
 
 	return cost
-
-
-static func print_prices() -> void:
-	var prices := suggest_prices()
-
-	print("")
-	print("--- Precos sugeridos (copiar para base_price) ---")
-
-	for sector in EconomyEnums.Sector.values():
-		var data := EconomicSectorDatabase.get_data(sector)
-		var note := "" if not data.required_labour.is_empty() else "  (sem required_labour, mantido)"
-		print(Economy.display_name(sector).rpad(24) + "atual %8.3f -> sugerido %8.3f%s" % [
-			data.base_price, prices[sector], note])

@@ -13,7 +13,6 @@ func _ready() -> void:
 		(city as City).initialize(world_seed)
 
 	run_economy_turn()
-	EconomyCalibration.print_prices()
 
 func initialize_provinces() -> void:
 	if provinces == null:

@@ -2,9 +2,10 @@ class_name TradeEnums
 extends RefCounted
 
 enum Level { CITY, PROVINCE, COUNTRY, FOREIGN }
+
 const TURN_FRACTION := 0.5
-const EXPORT_PRICE_FACTOR := 0.8
-const IMPORT_PRICE_FACTOR := 1.2
+const EXPORT_PRICE_FACTOR := 1.0
+const IMPORT_PRICE_FACTOR := 1.0
 const IMPORT_CAP := 0.80
 const TRANSPORT_PER_SIZE := 3.0
 const PORT_PER_SIZE := 5.0

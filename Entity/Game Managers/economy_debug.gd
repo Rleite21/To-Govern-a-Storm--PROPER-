@@ -119,24 +119,26 @@ static func _print_finance(cities: Array) -> void:
 	for city in cities:
 		for sector in city.economy.sectors.values():
 			if not totals.has(sector.type):
-				totals[sector.type] = {"rev": 0.0, "inputs": 0.0, "wages": 0.0, "profit": 0.0, "loss": 0, "n": 0}
+				totals[sector.type] = {"rev": 0.0, "inputs": 0.0, "wages": 0.0, "profit": 0.0, "loss": 0, "n": 0, "eff": 0.0}
 			var t: Dictionary = totals[sector.type]
 			t["rev"] += sector.revenue
 			t["inputs"] += sector.input_cost
 			t["wages"] += sector.wage_bill
 			t["profit"] += sector.profit
+			t["eff"] += sector.efficiency
 			t["n"] += 1
 			if sector.profit < 0.0:
 				t["loss"] += 1
 
 	print("")
 	print("--- Lucro por setor (por turno) ---")
-	print(_t("Setor", 24) + _h("Receita") + _h("Inputs") + _h("Salarios") + _h("Lucro") + _h("Em perda"))
+	print(_t("Setor", 24) + _h("Receita") + _h("Inputs") + _h("Salarios") + _h("Lucro") + _h("Em perda") + _h("Effic."))
 
 	for type in totals:
 		var t: Dictionary = totals[type]
 		print(_t(Economy.display_name(type), 24) + _n(t["rev"]) + _n(t["inputs"])
-			+ _n(t["wages"]) + _n(t["profit"]) + _h("%d/%d" % [t["loss"], t["n"]]))
+			+ _n(t["wages"]) + _n(t["profit"]) + _h("%d/%d" % [t["loss"], t["n"]])
+			+ _h("%.2f" % (t["eff"] / t["n"])))
 
 static func _t(text: String, width: int) -> String:
 	return text.rpad(width)
